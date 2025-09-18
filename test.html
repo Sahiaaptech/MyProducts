@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- <link rel="stylesheet" href="CSS/bootstrap.min.css"> -->
+    <title>Document</title>
+</head>
+<style>
+    div{
+        width: 20%;
+        height: 200px;
+        border: 1px solid green;
+        background-color: lightblue;
+        float: left;
+        margin: 20px;
+    }
+</style>
+<body>
+    <!-- <div class="container mt-5">
+        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Cum dolor reiciendis quaerat earum sed doloribus ipsa inventore, velit minima necessitatibus odio quam aliquam repellendus illo amet rem assumenda, delectus porro.</p>
+        <button id="btn1" class="btn btn-primary">Hide</button>
+        <button id="btn2" class="btn btn-success">Show</button>
+        <button id="btn3" class="btn btn-warning">Switch</button>
+
+    </div> -->
+
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <script src="JS/bootstrap.bundle.min.js"></script>
+    <script src="JS/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            // $("#btn1").click(function(){
+            //     $("p").hide();
+            // });
+            // $("#btn2").click(function(){
+            //     $("p").show();
+            // });
+            // $("#btn3").click(function(){
+            //     $("p").toggle();
+            // });
+
+            $("div").hover(function(){
+                $(this).fadeToggle();
+                $(this).fadeToggle(3000);
+            })
+        });
+
+    </script>
+</body>
+</html>

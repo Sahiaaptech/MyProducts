@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Contact Us</title>
+</head>
+<body>
+    <div id="header"></div>
+    <hr>
+    <h1 class="text-center text-primary">Cloths</h1>
+    <div class="container">
+      <div class="row g-4" id="myrow">
+
+      </div>
+    </div>
+    <div id="footer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="JS/jquery-3.7.1.min.js"></script>
+    <script src="JS/data.js"></script>
+    <script>
+      $(function(){
+        $("#header").load('header.html');
+      });
+      
+      $(function(){
+        $("#footer").load('footer.html');
+      });
+      for (var index = 0; index <= cloths.length; index++) {
+          document.getElementById("myrow").innerHTML += `
+          <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="card h-100" >
+          <img src="${cloths[index].Image}" class="card-img-top" alt="..." height="250">
+          <div class="card-body">
+            <h5 class="card-title">${cloths[index].Brand}</h5>
+            <p class="card-text">${cloths[index].Price}</p>
+            <p class="card-text">${cloths[index].Quantity}</p>
+            <a href="#" class="btn btn-primary">Go somewhere</a>
+          </div>
+          </div>
+          </div>
+          `
+      }
+    </script>
+</body>
+</html>

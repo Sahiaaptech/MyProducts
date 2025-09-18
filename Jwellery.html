@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Contact Us</title>
+</head>
+<body>
+    <div id="header"></div>
+      <h1 class="text-center text-primary">Jwellery</h1>
+      <div class="container">
+        <div class="row g-5" id="myrow">
+
+        </div>
+      </div>
+    <div id="footer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="JS/jquery-3.7.1.min.js"></script>
+    <script src="JS/data.js"></script>
+    <script>
+      
+      $(function(){
+        $("#header").load('header.html');
+      });
+      
+      $(function(){
+        $("#footer").load('footer.html');
+      });
+      for(var i=0 ; i<jw.length ; i++)
+      {
+        var item = jw[i];
+        var modalId = `modal-${item.ID}` ;
+
+        document.getElementById("myrow").innerHTML += `
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="card h-100" >
+          <img src="${item.Image}" class="card-img-top" alt="..." height="250"> <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">Sale 50% off</span>
+          <div class="card-body">
+            <h5 class="card-title">${item.Brand}</h5>
+            <p class="card-text">${item.Price}</p>
+            <p class="card-text">${item.Quantity}</p>
+            <a href="#" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#${modalId}">Go somewhere</a>
+          </div>
+          </div>
+          </div>
+              <div class="modal fade" id="${modalId}">
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title">${item.Brand}</h5>
+                    <button class="close" data-bs-dismiss="modal">
+                      <span>&times;</span>
+                    </button>
+                  </div>
+                  <div class="modal-body">
+                    <img src="${item.Image}" alt="" height="50" width="50">
+                    <p>Price: ${item.Price}</p>
+                    <p>Quantity: ${item.Quantity}</p>
+                    <h6>High quality product. Not easily available. In Stock</h6>
+                  </div>
+                  <div class="modal-footer">
+                    <button class="btn btn-primary">Save</button>
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+        `
+      }
+    </script>
+</body>
+</html>
